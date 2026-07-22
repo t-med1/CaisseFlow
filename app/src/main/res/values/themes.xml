@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.CaisseFlow" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/cf_primary</item>
+        <item name="colorOnPrimary">@color/cf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/cf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/cf_on_primary_container</item>
+
+        <item name="colorSecondary">@color/cf_secondary</item>
+        <item name="colorOnSecondary">@color/cf_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/cf_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/cf_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/cf_tertiary</item>
+        <item name="colorOnTertiary">@color/cf_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/cf_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/cf_on_tertiary_container</item>
+
+        <item name="colorError">@color/cf_error</item>
+        <item name="colorOnError">@color/cf_on_error</item>
+        <item name="colorErrorContainer">@color/cf_error_container</item>
+        <item name="colorOnErrorContainer">@color/cf_on_error_container</item>
+
+        <item name="android:colorBackground">@color/cf_background</item>
+        <item name="colorOnBackground">@color/cf_on_background</item>
+        <item name="colorSurface">@color/cf_surface</item>
+        <item name="colorOnSurface">@color/cf_on_surface</item>
+        <item name="colorSurfaceVariant">@color/cf_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/cf_on_surface_variant</item>
+        <item name="colorOutline">@color/cf_outline</item>
+
+        <item name="android:statusBarColor">@color/cf_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:navigationBarColor">@color/cf_surface</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <item name="android:statusBarColor" tools:targetApi="l">@color/cf_surface</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CaisseFlow.AlertDialog</item>
+        <item name="textInputStyle">@style/Widget.CaisseFlow.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.CaisseFlow.Card</item>
+    </style>
+
+    <!-- Splash screen système (API 12+, avec repli automatique sur les versions antérieures via
+         androidx.core:core-splashscreen). L'icône animée reste affichée jusqu'à ce que
+         MainActivity lève sa condition de maintien (voir MainActivity#installSplashScreen). -->
+    <style name="Theme.CaisseFlow.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cf_primary</item>
+        <item name="windowSplashScreenAnimationDuration">400</item>
+        <item name="postSplashScreenTheme">@style/Theme.CaisseFlow</item>
+    </style>
+
+    <style name="ThemeOverlay.CaisseFlow.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/cf_primary</item>
+    </style>
+
+    <!-- Carte plate tonale (pas d'ombre, remplissage teinté) réutilisée sur les écrans dashboard /
+         opérations / caisse — esthétique "fintech" moderne plutôt que carte à ombre portée. -->
+    <style name="Widget.CaisseFlow.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/corner_radius_l</item>
+        <item name="cardElevation">0dp</item>
+        <item name="contentPadding">16dp</item>
+        <item name="cardBackgroundColor">@color/cf_surface_container</item>
+    </style>
+
+    <style name="Widget.CaisseFlow.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/corner_radius_m</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Champ de saisie "filled" moderne : fond teinté, coins arrondis, pas de bordure visible au
+         repos (uniquement au focus) — remplace le style "outlined" par défaut sur tous les
+         formulaires (login, inscription, opérations, devises, clôtures). -->
+    <style name="Widget.CaisseFlow.TextInputLayout" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_radius_m</item>
+        <item name="boxBackgroundColor">@color/cf_surface_container</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.CaisseFlow.TextInputLayout.ExposedDropdownMenu" parent="Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_radius_m</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_radius_m</item>
+        <item name="boxBackgroundColor">@color/cf_surface_container</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.CaisseFlow.Amount" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.CaisseFlow.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

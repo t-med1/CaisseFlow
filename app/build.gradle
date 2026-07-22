@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.caisseflow.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.caisseflow.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Centralisation de la config non sensible (voir util/Constants.java pour le reste).
+        buildConfigField "String", "EXCHANGE_RATE_BASE_URL", "\"https://api.exchangerate.host/\""
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                // Exporte le schéma Room à chaque build : permet de tester les migrations
+                // (voir app/schemas/) au lieu de se fier uniquement à fallbackToDestructiveMigration.
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            resValue "string", "app_name_suffixed", "CaisseFlow Debug"
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            resValue "string", "app_name_suffixed", "CaisseFlow"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt']
+        }
+    }
+}
+
+dependencies {
+    // --- AndroidX / Material core ---
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.fragment:fragment:1.8.1'
+    implementation 'androidx.activity:activity:1.9.0'
+
+    // --- Lifecycle / LiveData / ViewModel ---
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.2'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.2'
+    implementation 'androidx.lifecycle:lifecycle-process:2.8.2'
+
+    // --- Navigation Component ---
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+
+    // --- Room (persistance locale, source de vérité offline-first) ---
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.room:room-guava:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // --- WorkManager (synchro arrière-plan) ---
+    implementation 'androidx.work:work-runtime:2.9.0'
+
+    // --- Retrofit + Gson (API taux de change) ---
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // --- Firebase (BoM = gestion cohérente des versions) ---
+    implementation platform('com.google.firebase:firebase-bom:33.1.2')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-analytics'
+
+    // --- Biométrie ---
+    implementation 'androidx.biometric:biometric:1.1.0'
+
+    // --- Sécurité (chiffrement des préférences de session) ---
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // --- Graphiques ---
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+
+    // --- Utilitaires UI ---
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+
+    // --- UI moderne : splash screen système (API 12+, rétrocompatible), skeletons "shimmer" ---
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.facebook.shimmer:shimmer:0.5.0'
+
+    // --- Tests ---
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.12.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+    androidTestImplementation 'androidx.room:room-testing:2.6.1'
+}

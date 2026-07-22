@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.caisseflow.app.ui.splash.SplashFragment"
+        android:label="Splash">
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_biometric"
+            app:destination="@id/biometricLockFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.caisseflow.app.ui.auth.LoginFragment"
+        android:label="@string/login_title"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+        <action
+            android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.caisseflow.app.ui.auth.RegisterFragment"
+        android:label="@string/register_title"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/biometricLockFragment"
+        android:name="com.caisseflow.app.ui.biometric.BiometricLockFragment"
+        android:label="@string/biometric_lock_title"
+        tools:layout="@layout/fragment_biometric_lock">
+        <action
+            android:id="@+id/action_biometric_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_biometric_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.caisseflow.app.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_operationDetail"
+            app:destination="@id/operationDetailFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/operationListFragment"
+        android:name="com.caisseflow.app.ui.operations.OperationListFragment"
+        android:label="@string/nav_operations"
+        tools:layout="@layout/fragment_operation_list">
+        <action
+            android:id="@+id/action_operationList_to_operationDetail"
+            app:destination="@id/operationDetailFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+        <action
+            android:id="@+id/action_operationList_to_operationCreate"
+            app:destination="@id/operationCreateFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/operationDetailFragment"
+        android:name="com.caisseflow.app.ui.operations.OperationDetailFragment"
+        android:label="@string/operation_detail_title"
+        tools:layout="@layout/fragment_operation_detail">
+        <argument
+            android:name="operationId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/operationCreateFragment"
+        android:name="com.caisseflow.app.ui.operations.OperationCreateFragment"
+        android:label="@string/operation_new"
+        tools:layout="@layout/fragment_operation_create" />
+
+    <fragment
+        android:id="@+id/cashRegisterFragment"
+        android:name="com.caisseflow.app.ui.cashregister.CashRegisterFragment"
+        android:label="@string/nav_cash_register"
+        tools:layout="@layout/fragment_cash_register">
+        <action
+            android:id="@+id/action_cashRegister_to_closureCreate"
+            app:destination="@id/cashClosureCreateFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+        <action
+            android:id="@+id/action_cashRegister_to_closureHistory"
+            app:destination="@id/cashClosureHistoryFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cashClosureCreateFragment"
+        android:name="com.caisseflow.app.ui.cashregister.CashClosureCreateFragment"
+        android:label="@string/cash_closure_new"
+        tools:layout="@layout/fragment_cash_closure_create">
+        <argument
+            android:name="currencyCode"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cashClosureHistoryFragment"
+        android:name="com.caisseflow.app.ui.cashregister.CashClosureHistoryFragment"
+        android:label="@string/cash_closure_history"
+        tools:layout="@layout/fragment_cash_closure_history" />
+
+    <fragment
+        android:id="@+id/currencyListFragment"
+        android:name="com.caisseflow.app.ui.currency.CurrencyListFragment"
+        android:label="@string/nav_currencies"
+        tools:layout="@layout/fragment_currency_list">
+        <action
+            android:id="@+id/action_currencyList_to_currencyAdd"
+            app:destination="@id/currencyAddFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/currencyAddFragment"
+        android:name="com.caisseflow.app.ui.currency.CurrencyAddFragment"
+        android:label="@string/currency_add"
+        tools:layout="@layout/fragment_currency_add" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.caisseflow.app.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_settings_to_userManagement"
+            app:destination="@id/userManagementFragment"
+            app:enterAnim="@anim/nav_slide_in_right"
+            app:exitAnim="@anim/nav_slide_out_left"
+            app:popEnterAnim="@anim/nav_slide_in_left"
+            app:popExitAnim="@anim/nav_slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userManagementFragment"
+        android:name="com.caisseflow.app.ui.users.UserManagementFragment"
+        android:label="@string/user_management_title"
+        tools:layout="@layout/fragment_user_management" />
+
+</navigation>

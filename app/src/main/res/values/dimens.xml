@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_s">8dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="corner_radius_m">16dp</dimen>
+    <dimen name="corner_radius_l">20dp</dimen>
+    <dimen name="corner_radius_bottom_nav">24dp</dimen>
+    <dimen name="icon_size_m">24dp</dimen>
+    <dimen name="icon_size_l">48dp</dimen>
+    <dimen name="empty_state_icon_size">96dp</dimen>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_dashboard" />
+    <item
+        android:id="@+id/operationListFragment"
+        android:icon="@drawable/ic_operations"
+        android:title="@string/nav_operations" />
+    <item
+        android:id="@+id/cashRegisterFragment"
+        android:icon="@drawable/ic_cash_register"
+        android:title="@string/nav_cash_register" />
+    <item
+        android:id="@+id/currencyListFragment"
+        android:icon="@drawable/ic_currency"
+        android:title="@string/nav_currencies" />
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/nav_settings" />
+</menu>

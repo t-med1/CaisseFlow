@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette de marque CaisseFlow — thème sombre -->
+    <color name="cf_primary">#A6C8FF</color>
+    <color name="cf_on_primary">#003063</color>
+    <color name="cf_primary_container">#00468D</color>
+    <color name="cf_on_primary_container">#D3E4FF</color>
+
+    <color name="cf_secondary">#9CD69A</color>
+    <color name="cf_on_secondary">#00390A</color>
+    <color name="cf_secondary_container">#1B5E20</color>
+    <color name="cf_on_secondary_container">#B7F1B0</color>
+
+    <color name="cf_tertiary">#FFC46A</color>
+    <color name="cf_on_tertiary">#452B00</color>
+    <color name="cf_tertiary_container">#624000</color>
+    <color name="cf_on_tertiary_container">#FFDEA0</color>
+
+    <color name="cf_error">#F2B8B5</color>
+    <color name="cf_on_error">#601410</color>
+    <color name="cf_error_container">#8C1D18</color>
+    <color name="cf_on_error_container">#F9DEDC</color>
+
+    <color name="cf_background">#121316</color>
+    <color name="cf_on_background">#E3E2E6</color>
+    <color name="cf_surface">#121316</color>
+    <color name="cf_on_surface">#E3E2E6</color>
+    <color name="cf_surface_variant">#43474E</color>
+    <color name="cf_on_surface_variant">#C3C7CF</color>
+    <color name="cf_outline">#8D9199</color>
+    <color name="cf_surface_container">#1E2023</color>
+    <color name="cf_surface_container_high">#292B2F</color>
+
+    <color name="cf_success">#9CD69A</color>
+    <color name="cf_warning">#FFC46A</color>
+    <color name="cf_danger">#F2B8B5</color>
+    <color name="cf_neutral_gray">#9AA0A6</color>
+</resources>

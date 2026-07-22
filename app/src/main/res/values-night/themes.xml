@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.CaisseFlow" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/cf_primary</item>
+        <item name="colorOnPrimary">@color/cf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/cf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/cf_on_primary_container</item>
+
+        <item name="colorSecondary">@color/cf_secondary</item>
+        <item name="colorOnSecondary">@color/cf_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/cf_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/cf_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/cf_tertiary</item>
+        <item name="colorOnTertiary">@color/cf_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/cf_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/cf_on_tertiary_container</item>
+
+        <item name="colorError">@color/cf_error</item>
+        <item name="colorOnError">@color/cf_on_error</item>
+        <item name="colorErrorContainer">@color/cf_error_container</item>
+        <item name="colorOnErrorContainer">@color/cf_on_error_container</item>
+
+        <item name="android:colorBackground">@color/cf_background</item>
+        <item name="colorOnBackground">@color/cf_on_background</item>
+        <item name="colorSurface">@color/cf_surface</item>
+        <item name="colorOnSurface">@color/cf_on_surface</item>
+        <item name="colorSurfaceVariant">@color/cf_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/cf_on_surface_variant</item>
+        <item name="colorOutline">@color/cf_outline</item>
+
+        <item name="android:statusBarColor">@color/cf_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:navigationBarColor">@color/cf_surface</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CaisseFlow.AlertDialog</item>
+        <item name="textInputStyle">@style/Widget.CaisseFlow.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.CaisseFlow.Card</item>
+    </style>
+
+    <style name="Theme.CaisseFlow.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cf_primary_container</item>
+        <item name="windowSplashScreenAnimationDuration">400</item>
+        <item name="postSplashScreenTheme">@style/Theme.CaisseFlow</item>
+    </style>
+</resources>
